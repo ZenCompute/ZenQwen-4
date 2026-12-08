@@ -2,6 +2,10 @@
 
 **One-command SM120 (RTX 5090 / RTX PRO 6000 Blackwell) acceleration layer for `RadixArk/Qwen4-35B-A3B-NVFP4` on [SGLang](https://github.com/sgl-project/sglang)** — cleanly uniting [**ZenQSA**](https://github.com/wrencanfly/ZenQSA) ([sgl-project/sglang#55960](https://github.com/sgl-project/sglang/pull/55960)) and [**ZenMoE**](https://github.com/wrencanfly/ZenMoE) ([sgl-project/sglang#56196](https://github.com/sgl-project/sglang/pull/56196)) with **zero edits to SGLang**, **zero extra VRAM**, and **zero accuracy loss**.
 
+<p align="center">
+  <img src="assets/benchmark_rtx5090.png" alt="ZenQwen-4 RTX 5090 End-to-End Benchmark Summary" width="100%" />
+</p>
+
 Running directly on stock unmodified `sgl-project/sglang` (`qwen4` branch) on a single **32 GB RTX 5090**:
 
 - **1.34×–1.44× faster end-to-end Prefill (TTFT)**: **`8K: 416.7 → 289.8 ms` (`-30.5%`)**, **`32K: 1,682.2 → 1,196.8 ms` (`-28.9%`, sub-1.2s!)**, **`64K: 3,410.3 → 2,467.5 ms` (`-27.6%`)**, **`128K: 7,017.5 → 5,256.2 ms` (`-25.1%`, `-1.76 s`)**.
