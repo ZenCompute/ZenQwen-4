@@ -1,6 +1,6 @@
 # ZenQwen-4
 
-**One-command SM120 (RTX 5090 / RTX PRO 6000 Blackwell) acceleration layer for `RadixArk/Qwen4-35B-A3B-NVFP4` on [SGLang](https://github.com/sgl-project/sglang)** — cleanly uniting [**ZenQSA**](https://github.com/wrencanfly/ZenQSA) ([sgl-project/sglang#55960](https://github.com/sgl-project/sglang/pull/55960)) and [**ZenMoE**](https://github.com/wrencanfly/ZenMoE) ([sgl-project/sglang#56196](https://github.com/sgl-project/sglang/pull/56196)) with **zero edits to SGLang**, **zero extra VRAM**, and **zero accuracy loss**.
+**One-command SM120 (RTX 5090 / RTX PRO 6000 Blackwell) acceleration layer for `RadixArk/Qwen4-35B-A3B-NVFP4` on [SGLang](https://github.com/sgl-project/sglang)** — cleanly uniting [**ZenQSA**](https://github.com/ZenCompute/ZenQSA) ([sgl-project/sglang#55960](https://github.com/sgl-project/sglang/pull/55960)) and [**ZenMoE**](https://github.com/ZenCompute/ZenMoE) ([sgl-project/sglang#56196](https://github.com/sgl-project/sglang/pull/56196)) with **zero edits to SGLang**, **zero extra VRAM**, and **zero accuracy loss**.
 
 <p align="center">
   <img src="assets/benchmark_rtx5090.png" alt="ZenQwen-4 RTX 5090 End-to-End Benchmark Summary" width="100%" />
@@ -24,10 +24,10 @@ Running directly on stock unmodified `sgl-project/sglang` (`qwen4` branch) on a 
 ### Install
 
 ```bash
-pip install git+https://github.com/wrencanfly/ZenQwen-4.git
+pip install git+https://github.com/ZenCompute/ZenQwen-4.git
 ```
 
-*(This automatically installs [`zen-qsa`](https://github.com/wrencanfly/ZenQSA) and [`zen-moe`](https://github.com/wrencanfly/ZenMoE). Zero CUDA source code is duplicated in `ZenQwen-4`.)*
+*(This automatically installs [`zen-qsa`](https://github.com/ZenCompute/ZenQSA) and [`zen-moe`](https://github.com/ZenCompute/ZenMoE). Zero CUDA source code is duplicated in `ZenQwen-4`.)*
 
 ### Verify Your Environment
 
@@ -98,11 +98,11 @@ Measured on `RadixArk/Qwen4-35B-A3B-NVFP4` (`--disable-radix-cache --chunked-pre
 
 | Repository | Role | Upstream SGLang PR |
 | --- | --- | --- |
-| [**ZenQwen-4**](https://github.com/wrencanfly/ZenQwen-4) *(this repo)* | One-command RTX 5090 SGLang launcher, presets, `sitecustomize` worker hook, doctor & benchmark CLI | Combines `#55960` + `#56196` |
-| [**ZenQSA**](https://github.com/wrencanfly/ZenQSA) | In-place NVFP4 QSA sparse prefill CUDA kernels (`3.44×–3.90×` QSA speedup) | [sgl-project/sglang#55960](https://github.com/sgl-project/sglang/pull/55960) |
-| [**ZenMoE**](https://github.com/wrencanfly/ZenMoE) | Unified SM120 exact-W4A16 decode + fused NVFP4 1L/2L prefill MoE kernels (`4.60×` vs Marlin, `+11%` decode vs CUTLASS) | [sgl-project/sglang#56196](https://github.com/sgl-project/sglang/pull/56196) |
-| [**ZenMargin**](https://github.com/wrencanfly/ZenMargin) | Two-limb residual NVFP4 activation quantization (10× lower error under outliers) | — |
-| [**ZenAttention**](https://github.com/wrencanfly/ZenAttention) | SM120 FP8-f16acc PV & rounded-P softmax normalization | — |
+| [**ZenQwen-4**](https://github.com/ZenCompute/ZenQwen-4) *(this repo)* | One-command RTX 5090 SGLang launcher, presets, `sitecustomize` worker hook, doctor & benchmark CLI | Combines `#55960` + `#56196` |
+| [**ZenQSA**](https://github.com/ZenCompute/ZenQSA) | In-place NVFP4 QSA sparse prefill CUDA kernels (`3.44×–3.90×` QSA speedup) | [sgl-project/sglang#55960](https://github.com/sgl-project/sglang/pull/55960) |
+| [**ZenMoE**](https://github.com/ZenCompute/ZenMoE) | Unified SM120 exact-W4A16 decode + fused NVFP4 1L/2L prefill MoE kernels (`4.60×` vs Marlin, `+11%` decode vs CUTLASS) | [sgl-project/sglang#56196](https://github.com/sgl-project/sglang/pull/56196) |
+| [**ZenMargin**](https://github.com/ZenCompute/ZenMargin) | Two-limb residual NVFP4 activation quantization (10× lower error under outliers) | — |
+| [**ZenAttention**](https://github.com/ZenCompute/ZenAttention) | SM120 FP8-f16acc PV & rounded-P softmax normalization | — |
 
 ## License
 

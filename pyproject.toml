@@ -11,16 +11,16 @@ license = "Apache-2.0"
 requires-python = ">=3.10"
 dependencies = [
     "torch>=2.4",
-    "zen-qsa @ git+https://github.com/wrencanfly/ZenQSA.git",
-    "zen-moe @ git+https://github.com/wrencanfly/ZenMoE.git",
+    "zen-qsa @ git+https://github.com/ZenCompute/ZenQSA.git",
+    "zen-moe @ git+https://github.com/ZenCompute/ZenMoE.git",
 ]
 
 [project.scripts]
 zen-qwen4 = "zen_qwen4.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/wrencanfly/ZenQwen-4"
-Repository = "https://github.com/wrencanfly/ZenQwen-4"
+Homepage = "https://github.com/ZenCompute/ZenQwen-4"
+Repository = "https://github.com/ZenCompute/ZenQwen-4"
 
 [tool.setuptools.packages.find]
 include = ["zen_qwen4*"]

@@ -252,7 +252,7 @@ def _cmd_apply(args: argparse.Namespace) -> int:
         if not script.is_file():
             print(
                 f"Error: {name} source installer not found at {script}. "
-                f"Clone https://github.com/wrencanfly/{name} and run its apply_to_sglang.py.",
+                f"Clone https://github.com/ZenCompute/{name} and run its apply_to_sglang.py.",
                 file=sys.stderr,
             )
             return 1
